@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Wall of Noise — your download</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#f1eee8;font:17px/1.55 "Work Sans",system-ui,sans-serif;padding:24px;box-sizing:border-box}
+main{max-width:560px;text-align:center}
+h1{font:400 clamp(36px,7vw,56px)/1.05 Anton,Impact,sans-serif;margin:0 0 16px}
+p{color:#cfc9bf}
+ul{list-style:none;padding:0;margin:20px 0;display:flex;flex-direction:column;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;margin:16px 0;background:#e3261f;color:#fff;font-weight:700;text-decoration:none;border-radius:4px}
+li .btn{display:flex;margin:0}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+a{color:#f1eee8}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Getting your boxset…</h1>
+  <p id="msg">Checking your order with Stripe, one moment.</p>
+  <ul id="list"></ul>
+  <div id="after" hidden>
+    <p style="font-size:15px">Each button opens the file in Google Drive: use the download button there. The files are big (150 to 200 MB each), so Wi-Fi helps. Google may say it can't scan such large files for viruses: that's normal, choose "Download anyway".</p>
+    <p style="font-size:15px">Bookmark this page: it keeps working for your order.</p>
+  </div>
+  <p style="font-size:15px"><a href="./">Back to the shop</a></p>
+</main>
+<script>
+{
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const title = document.getElementById("title"), msg = document.getElementById("msg");
+  const id = new URLSearchParams(location.search).get("session_id") || "";
+  try { localStorage.removeItem("won-cart"); } catch (e) {}
+  if (!id) { title.textContent = "Download link missing"; msg.textContent = "This page needs the link from your order. Use the link from your Stripe receipt page, or contact us with your order number."; }
+  else fetch("/.netlify/functions/download?session_id=" + encodeURIComponent(id))
+    .then(r => r.json().then(d => ({ok: r.ok, d})))
+    .then(({ok, d}) => {
+      if (!ok || !d.files || !d.files.length) throw new Error(d.error || "Something went wrong.");
+      title.textContent = "Thanks! Here's your boxset";
+      msg.textContent = "Wall of Noise #1 to #5, 160 pages. Download each part and save it to your phone, e-reader or smart fridge.";
+      document.getElementById("list").innerHTML = d.files.map(f =>
+        `<li><a class="btn" href="${esc(f.url)}" target="_blank" rel="noopener">Download ${esc(f.label)}</a></li>`).join("");
+      document.getElementById("after").hidden = false;
+    })
+    .catch(e => { title.textContent = "We couldn't load your download"; msg.textContent = e.message + " Contact us with your order number and you'll get it right away."; });
+}
+</script>
+</body>
+</html>
