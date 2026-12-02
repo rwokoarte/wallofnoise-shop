@@ -26,7 +26,7 @@ const ZONES = {
   world: ["price_1UiEOwAyx3BI1QPuxnOvBPBx", ALL.filter(c => c !== "BE" && !EU.includes(c))],
 };
 
-const DOWNLOAD_PAGE = "/download-372339ca2244.html";
+const DOWNLOAD_PAGE = "/download.html?session_id={CHECKOUT_SESSION_ID}";
 const MAX_QTY = 20;
 
 const json = (status, body) => new Response(JSON.stringify(body), {status, headers: {"Content-Type": "application/json"}});
