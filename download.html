@@ -9,12 +9,20 @@
 <style>
 :root{color-scheme:light dark}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#f1eee8;font:17px/1.55 "Work Sans",system-ui,sans-serif;padding:24px;box-sizing:border-box}
-main{max-width:560px;text-align:center}
+main{max-width:980px;width:100%;text-align:center}
+main>p{max-width:560px;margin-left:auto;margin-right:auto}
 h1{font:400 clamp(36px,7vw,56px)/1.05 Anton,Impact,sans-serif;margin:0 0 16px}
 p{color:#cfc9bf}
-ul{list-style:none;padding:0;margin:20px 0;display:flex;flex-direction:column;gap:10px}
+ul{list-style:none;padding:0;margin:28px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:24px;text-align:left}
+li{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cv{display:block;text-decoration:none;color:inherit;aspect-ratio:210/297;background:#222;overflow:hidden;border:2px solid #f1eee8;transition:transform .15s}
+.cv:hover{transform:translateY(-3px)}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.cv span{display:grid;place-items:center;height:100%;font:400 28px Anton,Impact,sans-serif;padding:12px;text-align:center}
+li h2{font:400 22px/1.1 Anton,Impact,sans-serif;margin:0}
+@media(prefers-reduced-motion:reduce){.cv{transition:none}}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;margin:16px 0;background:#8fc9ea;color:#0b1b26;font-weight:700;text-decoration:none;border-radius:4px}
-li .btn{display:flex;margin:0}
+li .btn{display:flex;margin:0;margin-top:auto}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 a{color:#f1eee8}
 </style>
@@ -42,9 +50,14 @@ a{color:#f1eee8}
     .then(({ok, d}) => {
       if (!ok || !d.files || !d.files.length) throw new Error(d.error || "Something went wrong.");
       title.textContent = "Thanks! Here's your boxset";
-      msg.textContent = "Wall of Noise #1 to #5, 160 pages. Download each part and save it to your phone, e-reader or smart fridge.";
-      document.getElementById("list").innerHTML = d.files.map(f =>
-        `<li><a class="btn" href="${esc(f.url)}" target="_blank" rel="noopener">Download ${esc(f.label)}</a></li>`).join("");
+      msg.textContent = "Every issue of Wall of Noise, as PDF. Tap a cover to download it, and save it to your phone, e-reader or smart fridge. New issues show up here too.";
+      // Cover per issue, from the label: "Wall of Noise 1+2" -> images/wall-of-noise-1-2.jpg, "#6" -> images/wall-of-noise-6.jpg
+      const coverOf = l => { const m = String(l).match(/(\d+)\s*\+\s*(\d+)|#\s*(\d+)/); return m ? `images/wall-of-noise-${m[3] || m[1] + "-" + m[2]}.jpg` : ""; };
+      document.getElementById("list").innerHTML = d.files.map(f => { const c = coverOf(f.label); return `
+        <li><a class="cv" href="${esc(f.url)}" target="_blank" rel="noopener" aria-label="Download ${esc(f.label)}">${c ? `<img src="${esc(c)}" alt="Cover of ${esc(f.label)}" loading="lazy">` : `<span>${esc(f.label)}</span>`}</a>
+          <h2>${esc(f.label)}</h2>
+          <a class="btn" href="${esc(f.url)}" target="_blank" rel="noopener">Download</a></li>`; }).join("");
+      document.querySelectorAll(".cv img").forEach(im => im.addEventListener("error", () => { im.outerHTML = `<span>${esc(im.alt.replace(/^Cover of /, ""))}</span>`; }, {once: true}));
       document.getElementById("after").hidden = false;
     })
     .catch(e => { title.textContent = "We couldn't load your download"; msg.textContent = e.message + " Contact us with your order number and you'll get it right away."; });
