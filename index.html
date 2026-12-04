@@ -14,7 +14,7 @@
    COLOUR and TYPE: photocopy white, ink black, one tour-poster red; Anton + Work Sans
    LAYOUT: poster hero, filter chips, cover grid, how-to-order, FAQ, black footer */
 :root{color-scheme:light dark;
---bg:light-dark(#f4f2ee,#111);--ink:light-dark(#111,#f1eee8);--r:#e3261f;
+--bg:light-dark(#f4f2ee,#111);--ink:light-dark(#111,#f1eee8);--r:#8fc9ea;--on-r:#0b1b26;--rt:light-dark(#1d7fb3,#8fc9ea);
 --card:light-dark(#fff,#1b1b1b);--mute:light-dark(#57534d,#aaa49a);--line:light-dark(#111,#f1eee8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -32,8 +32,9 @@ nav a.l:hover{color:var(--r)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(40px,7vw,76px)}
 .hero h1 span{color:var(--r)}
+.hero.has-banner h1 span{color:#1d7fb3}
 .hero p{font-size:17px;max-width:44ch;margin:16px 0 24px;color:#d8d3ca}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:3px solid var(--r);background:var(--r);color:#fff;text-decoration:none;border-radius:4px;cursor:pointer;font:700 16px "Work Sans",sans-serif;white-space:nowrap;transition:transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:3px solid var(--r);background:var(--r);color:var(--on-r);text-decoration:none;border-radius:4px;cursor:pointer;font:700 16px "Work Sans",sans-serif;white-space:nowrap;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--r);outline-offset:3px}
 .btn.alt{background:transparent;color:inherit;border-color:currentColor}
@@ -45,7 +46,7 @@ nav a.l:hover{color:var(--r)}
 .hero.has-banner h1{font-size:clamp(34px,5vw,60px)}
 .hero:not(.has-banner) .wrap{grid-template-columns:minmax(0,1fr)}
 .hero:not(.has-banner) h1{font-size:clamp(44px,8vw,96px);max-width:14ch}
-.deal{background:var(--r);color:#fff;text-align:center;font-weight:700;padding:12px 16px}
+.deal{background:var(--r);color:var(--on-r);text-align:center;font-weight:700;padding:12px 16px}
 .deal code{background:#111;padding:2px 8px;border-radius:3px;font-size:15px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 28px}
 .chip{min-height:44px;padding:8px 18px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;font:500 16px "Work Sans",sans-serif;cursor:pointer}
@@ -62,7 +63,7 @@ nav a.l:hover{color:var(--r)}
 .meta{font-size:14px;color:var(--mute)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
 .price{font-weight:700;font-size:18px;white-space:nowrap}
-.stamp{position:absolute;top:18px;right:-34px;transform:rotate(35deg);background:var(--r);color:#fff;font:400 15px Anton,sans-serif;padding:4px 40px;letter-spacing:.04em}
+.stamp{position:absolute;top:18px;right:-34px;transform:rotate(35deg);background:var(--r);color:var(--on-r);font:400 15px Anton,sans-serif;padding:4px 40px;letter-spacing:.04em}
 .info{border-top:2px solid var(--line)}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
 .cols h3{font-size:24px;margin-bottom:8px}
@@ -73,13 +74,22 @@ nav a.l:hover{color:var(--r)}
 .zones{display:flex;flex-direction:column;gap:8px}
 .zone{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:2px solid var(--line);text-decoration:none;font-size:15px}
 .zone b{white-space:nowrap}
-a.zone:hover{background:var(--r);border-color:var(--r);color:#fff}
+a.zone:hover{background:var(--r);border-color:var(--r);color:var(--on-r)}
 .zone.off{opacity:.5}
 h2{font-size:clamp(34px,5vw,52px)}
 details{border-bottom:2px solid var(--line);padding:14px 0}
 summary{cursor:pointer;font-weight:700}
 details p{margin:8px 0 0;color:var(--mute);max-width:70ch}
 .faq{max-width:820px}
+.news{background:var(--r);color:var(--on-r)}
+.newsin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.news p{margin:10px 0 0;max-width:46ch}
+.news .meta{color:var(--on-r);min-height:1.4em}
+.nrow{display:flex;gap:10px;flex-wrap:wrap}
+.nrow input{flex:1 1 220px;min-height:48px;font:16px "Work Sans",sans-serif;padding:10px 14px;border:3px solid var(--on-r);background:#fff;color:#111;border-radius:4px}
+.news .btn{background:var(--on-r);border-color:var(--on-r);color:#fff}
+.sr,.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:760px){.newsin{grid-template-columns:1fr}}
 footer{background:#111;color:#f1eee8}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-start}
 footer p{margin:0;font-size:14px;color:#aaa49a}
@@ -89,6 +99,21 @@ dialog{border:2px solid var(--line);padding:0;max-width:min(900px,94vw);width:10
 dialog::backdrop{background:#111c}
 .dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
 .dlg .cover{aspect-ratio:210/297;position:relative;overflow:hidden}
+.gal{position:relative;min-width:0}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:210/297;background:#1a1a1a}
+.slides::-webkit-scrollbar{display:none}
+.slides>*{flex:0 0 100%;min-width:0;scroll-snap-align:start;position:relative;overflow:hidden}
+.slides img.pg{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in;background:#1a1a1a}
+.gnav{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;align-items:center;gap:10px;pointer-events:none}
+.gnav button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:0;background:#111c;color:#fff;font-size:22px;cursor:pointer}
+.gnav span{pointer-events:auto;background:#111c;color:#fff;font-size:14px;padding:4px 10px;border-radius:999px}
+.peek{font-size:14px;font-weight:700;color:var(--rt);margin:0}
+#reader{max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0;border:0;padding:0;background:#0b0b0b;color:#fff}
+#reader .rin{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+#reader img{max-width:100%;max-height:100%;object-fit:contain}
+#reader button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:#fff2;color:#fff;font-size:26px;cursor:pointer}
+#reader .rx{top:12px;right:12px}#reader .rp{left:12px;top:50%;transform:translateY(-50%)}#reader .rn{right:12px;top:50%;transform:translateY(-50%)}
+#reader .rc{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:14px;background:#0008;padding:4px 12px;border-radius:999px}
 .dlg .txt{padding:28px 24px 24px;display:flex;flex-direction:column;gap:12px}
 .dlg h3{font-size:34px}
 .specs{margin:0;padding:0;list-style:none;font-size:15px;color:var(--mute)}
@@ -96,7 +121,7 @@ dialog::backdrop{background:#111c}
 .x{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
 .empty{padding:40px;text-align:center;color:var(--mute);border:2px dashed var(--line)}
 .cartbtn{min-height:44px;padding:6px 14px;border:2px solid #f1eee8;background:transparent;color:#f1eee8;border-radius:999px;font:700 16px "Work Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.cartbtn span{background:var(--r);color:#fff;border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:14px;padding:0 6px}
+.cartbtn span{background:var(--r);color:var(--on-r);border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:14px;padding:0 6px}
 .cartbtn.bump span{animation:bump .4s}
 @keyframes bump{50%{transform:scale(1.35)}}
 #cart{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100vw);max-width:100vw;border:0;border-left:3px solid var(--line)}
@@ -116,9 +141,9 @@ dialog::backdrop{background:#111c}
 .sum .tot{font-weight:700;font-size:20px}
 .sum label{font-weight:700;font-size:15px}
 .sum select{width:100%;min-height:44px;font:16px "Work Sans",sans-serif;padding:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
-.err{color:var(--r);font-weight:700;font-size:15px;margin:0}
+.err{color:var(--rt);font-weight:700;font-size:15px;margin:0}
 .added{color:var(--mute);font-size:14px}
-@media(max-width:760px){.cols{grid-template-columns:1fr}.dlg{grid-template-columns:1fr}.dlg .cover{max-height:48vh;aspect-ratio:auto}}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.dlg{grid-template-columns:1fr}.dlg .cover{max-height:48vh;aspect-ratio:auto}.slides{aspect-ratio:auto;height:56vh}}
 @media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.heroimg{order:-1}nav a.l{font-size:15px}.logo img{height:44px}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}.cartbtn.bump span{animation:none}}
 </style>
@@ -128,6 +153,7 @@ dialog::backdrop{background:#111c}
   <a class="logo" href="#top" id="logo">WALL OF NOISE</a>
   <a class="l" href="#shop">Shop</a>
   <a class="l" href="#how">Ordering</a>
+  <a class="l" href="#news">Newsletter</a>
   <a class="l" href="#faq">FAQ</a>
   <button class="cartbtn" id="cartBtn" aria-label="Open your cart">Cart <span id="cartCount">0</span></button>
 </div></nav>
@@ -155,8 +181,19 @@ dialog::backdrop{background:#111c}
   <div class="cols">
     <div><h3>Paying</h3><p>You check out securely with Stripe: iDEAL, Bancontact, credit card or Apple Pay. You get a confirmation email straight away.</p></div>
     <div><h3>Comics &amp; prints</h3><p id="shipText"></p><ul class="rates" id="rates"></ul></div>
-    <div><h3>PDF boxset</h3><p>Right after paying you land on the download page. No shipping costs, no import tariffs.</p></div>
+    <div><h3>PDF boxset</h3><p>Right after paying you land on your download page. No shipping costs, no import tariffs. Every new issue gets added for you, and we'll email you when it's there.</p></div>
   </div>
+</div></section>
+
+<section class="band news" id="news"><div class="wrap newsin">
+  <div><h2>Stay in the loop</h2><p>New issues, reprints and the occasional sketch. A few emails a year, no spam, unsubscribe anytime.</p></div>
+  <form id="newsForm" novalidate>
+    <label for="newsEmail" class="sr">Email address</label>
+    <div class="nrow"><input id="newsEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <button class="btn" type="submit" id="newsBtn">Sign me up</button></div>
+    <input type="text" name="website" id="newsHp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <p id="newsMsg" class="meta" role="status"></p>
+  </form>
 </div></section>
 
 <section class="band info" id="faq"><div class="wrap faq">
@@ -171,6 +208,7 @@ dialog::backdrop{background:#111c}
 </div></footer>
 
 <dialog id="cart" aria-label="Your cart"><div class="cartin" id="cartIn"></div></dialog>
+<dialog id="reader" aria-label="Preview pages"><div class="rin"><img id="rImg" alt=""><button class="rp" id="rPrev" aria-label="Previous page">‹</button><button class="rn" id="rNext" aria-label="Next page">›</button><button class="rx" id="rX" aria-label="Close">×</button><span class="rc" id="rC"></span></div></dialog>
 <dialog id="dlg"><div style="position:relative"><button class="x" id="dlgX" aria-label="Close">×</button><div class="dlg" id="dlgBody"></div></div></dialog>
 
 <script>
@@ -186,6 +224,9 @@ dialog::backdrop{background:#111c}
           If the file is missing, a drawn placeholder cover is shown.
    type:  "comic", "digital" or "print"
    stock: false = sold out
+   Preview pages: put page scans in images/previews/ named after the product id,
+          e.g. images/previews/wall-of-noise-4-1.jpg, -2.jpg ... up to -8.jpg.
+          Comics and the PDF boxset show them automatically; missing ones are skipped.
    ====================================================================== */
 const SHOP = {
   logo: "images/logo.png.png",      // your logo in the top bar; if the file is missing, the name is shown as text
@@ -217,8 +258,8 @@ const PRODUCTS = [
    text:"The first two zines reissued together in one book, with inlay illustrations. The place to start if you're new to the series.",
    specs:["40 pages, full colour","Printed in the Netherlands"]},
   {id:"pdf-boxset", title:"Wall of Noise (deluxe pdf boxset)", type:"digital", price:17.49, stock:true, link:"https://buy.stripe.com/9B63cueoTbLd03fbrSaEE06", image:"images/pdf-boxset.jpg",
-   text:"The whole series so far as one PDF, for readers abroad who'd rather skip the shipping and import tariffs. Read it on your phone, e-reader or smart fridge.",
-   specs:["Includes 1+2, #3, #4 and #5","160 pages, PDF","Instant download after payment"]},
+   text:"The whole series so far as PDFs, for readers abroad who'd rather skip the shipping and import tariffs. And it keeps growing: every new issue is yours too, we'll email you when it's out. Read it on your phone, e-reader or smart fridge.",
+   specs:["Includes 1+2, #3, #4 and #5","Every future issue included, delivered by email","160 pages so far, PDF","Instant download after payment"]},
   {id:"barbroos-1", title:"Barbroos I", type:"print", price:20, stock:true, links:{be:"https://buy.stripe.com/dRmeVcgx14iLbLXdA0aEE07", eu:"https://buy.stripe.com/aFa8wO3KfbLdg2d67yaEE08", world:"https://buy.stripe.com/3cI28q1C7cPh17j53uaEE09"}, image:"images/barbroos-1.jpg",
    text:"Print of a graphite drawing, signed by hand on the back.", specs:["21 × 29 cm","220 g Canson C'à Grain paper","Signed on the back"]},
   {id:"barbroos-2", title:"Barbroos II", type:"print", price:20, stock:true, links:{be:"https://buy.stripe.com/cNifZg3Kf02vg2d3ZqaEE0a", eu:"https://buy.stripe.com/4gM8wOa8D02v3fr9jKaEE0b", world:"https://buy.stripe.com/9B69AS2GbbLd3fr67yaEE0c"}, image:"images/barbroos-2.jpg",
@@ -254,7 +295,7 @@ try { const h = location.hash.slice(1); if (TYPES.some(t => t[0] === h)) filter 
 
 const placeholder = p => {
   const t = esc(p.title), dark = p.type !== "print";
-  const bg = p.type === "digital" ? "#e3261f" : dark ? "#111" : "#f1eee8", fg = dark || p.type==="digital" ? "#f1eee8" : "#111";
+  const bg = p.type === "digital" ? "#8fc9ea" : dark ? "#111" : "#f1eee8", fg = dark ? "#f1eee8" : "#111";
   return `<svg viewBox="0 0 210 297" role="img" aria-label="Placeholder cover for ${t}">
     <rect width="210" height="297" fill="${bg}"/>
     <rect x="12" y="12" width="186" height="273" fill="none" stroke="${fg}" stroke-width="2"/>
@@ -352,9 +393,51 @@ const drawGrid = () => {
 };
 
 const dlg = document.getElementById("dlg"), dlgBody = document.getElementById("dlgBody");
+const MAXPAGES = 8;
+let pages = [];
+const setupGallery = p => {
+  const slides = document.getElementById("slides"), gnav = document.getElementById("gnav"), gC = document.getElementById("gC");
+  pages = [];
+  const refresh = () => {
+    const n = slides.children.length;
+    gnav.hidden = n < 2;
+    const i = Math.round(slides.scrollLeft / Math.max(1, slides.clientWidth));
+    gC.textContent = i === 0 ? `Cover · ${n - 1} preview page${n === 2 ? "" : "s"}` : `Page ${i} of ${n - 1}`;
+    pages = [...slides.querySelectorAll("img.pg")].map(im => im.src);
+    const txt = dlgBody.querySelector(".txt");
+    let hint = txt.querySelector(".peek");
+    if (n > 1 && !hint) { hint = document.createElement("p"); hint.className = "peek"; txt.insertBefore(hint, txt.querySelector("h3").nextSibling); }
+    if (hint) hint.textContent = n > 1 ? `Peek inside: ${n - 1} preview page${n === 2 ? "" : "s"} (use the arrows or swipe, click a page to enlarge)` : "";
+  };
+  slides.querySelectorAll("img.pg").forEach(im => {
+    im.addEventListener("error", () => { im.parentElement.remove(); refresh(); }, {once: true});
+    im.addEventListener("load", refresh, {once: true});
+  });
+  const go = d => slides.scrollBy({left: d * slides.clientWidth, behavior: "smooth"});
+  document.getElementById("gPrev").onclick = () => go(-1);
+  document.getElementById("gNext").onclick = () => go(1);
+  slides.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+  slides.addEventListener("scroll", () => { clearTimeout(slides._t); slides._t = setTimeout(refresh, 80); });
+  slides.addEventListener("click", e => { const im = e.target.closest("img.pg"); if (im) openReader(pages.indexOf(im.src)); });
+  refresh();
+};
+const reader = document.getElementById("reader"), rImg = document.getElementById("rImg"), rC = document.getElementById("rC");
+let rI = 0;
+const showR = () => { rImg.src = pages[rI]; rImg.alt = `Preview page ${rI + 1}`; rC.textContent = `${rI + 1} / ${pages.length}`; };
+const openReader = i => { if (i < 0 || !pages.length) return; rI = i; showR(); try { reader.showModal(); } catch(e) { reader.setAttribute("open",""); } };
+document.getElementById("rPrev").onclick = () => { rI = (rI - 1 + pages.length) % pages.length; showR(); };
+document.getElementById("rNext").onclick = () => { rI = (rI + 1) % pages.length; showR(); };
+document.getElementById("rX").onclick = () => reader.close();
+reader.addEventListener("keydown", e => { if (e.key === "ArrowRight") document.getElementById("rNext").click(); if (e.key === "ArrowLeft") document.getElementById("rPrev").click(); });
 const open = id => {
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
-  dlgBody.innerHTML = `<div class="cover">${cover(p)}${p.stock ? "" : `<span class="stamp">SOLD OUT</span>`}</div><div class="txt">
+  const hasPages = p.type !== "print";
+  dlgBody.innerHTML = `${hasPages
+    ? `<div class="gal"><div class="slides" id="slides" tabindex="0" aria-label="Cover and preview pages">
+        <div class="cover">${cover(p)}${p.stock ? "" : `<span class="stamp">SOLD OUT</span>`}</div>
+        ${Array.from({length: MAXPAGES}, (_, i) => `<div><img class="pg" src="images/previews/${esc(p.id)}-${i+1}.jpg" alt="Preview page ${i+1} of ${esc(p.title)}" data-pg="${i}"></div>`).join("")}
+       </div><div class="gnav" id="gnav" hidden><button id="gPrev" aria-label="Previous">‹</button><span id="gC"></span><button id="gNext" aria-label="Next">›</button></div></div>`
+    : `<div class="cover">${cover(p)}${p.stock ? "" : `<span class="stamp">SOLD OUT</span>`}</div>`}<div class="txt">
     <span class="meta">${esc(LABEL[p.type] || "")}</span><h3>${esc(p.title)}</h3>
     <p style="margin:0">${esc(p.text)}</p>
     <ul class="specs">${(p.specs||[]).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
@@ -362,6 +445,7 @@ const open = id => {
     <p class="meta" style="margin:0">${p.type === "digital" ? "Instant download, no shipping costs." : "Shipping is charged once per order, however much you buy."}</p>
   </div>`;
   fixImgs(dlgBody);
+  if (hasPages) setupGallery(p);
   try { dlg.showModal(); } catch(e) { dlg.setAttribute("open",""); }
 };
 
@@ -380,6 +464,7 @@ dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 const FAQ = [
   D && ["Is there a discount if I buy more?", `Yes: ${D.percent}% off when you buy ${D.min} or more items. Buying ${D.min}+ copies of the same thing? Enter code <b>${esc(D.code)}</b> at checkout. Want to mix different comics and prints? Message ${mail} with what you'd like and you'll get one payment link with the discount and a single shipping cost.`],
   ["Where do you ship to?", "Everywhere. We ship from Belgium with bpost: see the shipping costs under How ordering works. Outside the EU you may have to pay import tariffs on arrival, so the PDF boxset is the cheapest way to read the whole series."],
+  ["Do I get new issues with the PDF boxset?", "Yes. Every future issue of Wall of Noise is included. When a new one is out, you get an email and it appears on your own download page."],
   ["My PDF download didn't arrive.", `Check your spam folder first. Still nothing? Message ${mail} with your order number and you'll get it again.`],
   ["Will sold-out issues come back?", "Sometimes they get a reprint. Follow along on social media to hear about it first."],
 ];
@@ -391,6 +476,23 @@ document.getElementById("rates").innerHTML = (SHOP.shippingRates||[]).map(([k,w,
 document.getElementById("contact").innerHTML = SHOP.email ? `Questions? Mail ${mail}` : "Handmade in the Netherlands.";
 document.getElementById("soc").innerHTML = SHOP.socials.filter(s => s[1]).map(([n,u]) => `<a href="${esc(u)}" rel="noopener">${esc(n)}</a>`).join("");
 document.getElementById("yr").textContent = new Date().getFullYear();
+/* newsletter */
+const nf = document.getElementById("newsForm"), nMsg = document.getElementById("newsMsg"), nBtn = document.getElementById("newsBtn");
+nf.addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = document.getElementById("newsEmail").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { nMsg.textContent = "Please enter a valid email address."; return; }
+  nBtn.disabled = true; nBtn.textContent = "One moment…"; nMsg.textContent = "";
+  try {
+    const r = await fetch("/.netlify/functions/subscribe", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({email, website: document.getElementById("newsHp").value})});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "Signing up didn't work right now.");
+    nf.reset(); nMsg.textContent = "You're in! Check your inbox to confirm.";
+  } catch (x) { nMsg.textContent = x.message; }
+  nBtn.disabled = false; nBtn.textContent = "Sign me up";
+});
+
 drawBar(); drawGrid(); drawCount();
 }
 </script>
