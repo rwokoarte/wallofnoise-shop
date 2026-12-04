@@ -1,0 +1,2 @@
+# Send visitors of the old Netlify address to the shop's own domain
+https://aesthetic-phoenix-43acc1.netlify.app/* https://wallofnoise.org/:splat 301!
