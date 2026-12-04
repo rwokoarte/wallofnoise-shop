@@ -26,6 +26,8 @@ const ZONES = {
   world: ["price_1UiEOwAyx3BI1QPuxnOvBPBx", ALL.filter(c => c !== "BE" && !EU.includes(c))],
 };
 
+// The shop's own address: customers return here after paying or cancelling.
+const SITE = "https://wallofnoise.org";
 const DOWNLOAD_PAGE = "/download.html?session_id={CHECKOUT_SESSION_ID}";
 const MAX_QTY = 20;
 
@@ -64,7 +66,7 @@ export default async (req) => {
     form.append("metadata[shipping_zone]", body.zone);
   }
 
-  const site = process.env.URL || new URL(req.url).origin;
+  const site = SITE;
   form.append("success_url", site + (digital ? DOWNLOAD_PAGE : "/thanks.html"));
   form.append("cancel_url", site + "/#shop");
   form.append("metadata[shop]", "wallofnoise");
